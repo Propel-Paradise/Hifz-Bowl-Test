@@ -7,7 +7,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = "hifzbowl_test"
 subprocess.run(["sudo", "-u", "postgres", "psql", "-q", "-c", f"drop database if exists {DB}"], check=True)
 subprocess.run(["sudo", "-u", "postgres", "psql", "-q", "-c", f"create database {DB}"], check=True)
-for f in [os.path.join(HERE, "auth_stub.sql"), os.path.join(HERE, "..", "migrations", "0001_init.sql")]:
+import glob
+migrations = sorted(glob.glob(os.path.join(HERE, "..", "migrations", "*.sql")))
+for f in [os.path.join(HERE, "auth_stub.sql")] + migrations:
     r = subprocess.run(["sudo", "-u", "postgres", "psql", "-q", "-v", "ON_ERROR_STOP=1", "-d", DB, "-f", f],
                        capture_output=True, text=True)
     if r.returncode:

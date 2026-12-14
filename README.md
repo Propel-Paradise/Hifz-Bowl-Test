@@ -41,8 +41,9 @@ Capacitor (turns it into an iPhone/Android app), GitHub (stores the code).
 ## 2. Connect Supabase (about 10 minutes)
 
 1. In Supabase, open your **hifz-bowl** project.
-2. **SQL Editor > New query.** Open `supabase/migrations/0001_init.sql`, copy everything,
-   paste, press **Run**. You should see "Success. No rows returned".
+2. **Already done for the "Hifz Bowl Test" project** (Claude applied both files through the
+   Supabase connector and tested them live). For a fresh project: **SQL Editor > New query**,
+   paste `supabase/migrations/0001_init.sql`, Run, then do the same with `0002_lock_helpers.sql`.
 3. **Authentication > Sign In / Providers > Email:** turn **off** "Confirm email", then Save.
    (Test project only. Supabase's built-in email can only send to your own team's
    addresses, so test accounts would never get the confirmation email.)
