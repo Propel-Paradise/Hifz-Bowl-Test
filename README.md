@@ -77,11 +77,16 @@ git push -u origin main
 1. **Before the first App Store upload**, change `appId` in `capacitor.config.json` from
    `com.example.hifzbowl` to your own, e.g. `com.yourname.hifzbowl`.
    Apple locks this ID once a build is uploaded.
-2. In Terminal:
+2. Needs Node 24 or newer (`node -v`) and Xcode with the iOS platform installed. In Terminal:
    ```
+   sudo xcode-select -s /Applications/Xcode.app
+   npm install
+   npm run build
    npx cap add ios
-   npm run ios
+   npx cap open ios
    ```
+   (Capacitor 9 uses Apple's Swift Package Manager, so CocoaPods is not needed.)
+   To test without a phone, pick an iPhone under **iOS Simulators** at the top of Xcode and press ▶.
    Xcode opens.
 3. In Xcode: click **App** in the left list > **Signing & Capabilities** > pick your **Team**.
 4. Plug in your iPhone, choose it at the top, press **Run** (▶).
