@@ -1,0 +1,6 @@
+<!doctype html><html><head><link rel="stylesheet" href="/src/styles.css"></head><body>
+<!-- Test page only: exposes the game for tests/balance.py. Not part of the app build. -->
+<script type="module">
+import { startFootball } from "/src/game/football.js";
+window.__startFootball = (o) => { const g = startFootball(o); return g; };
+</script></body></html>
